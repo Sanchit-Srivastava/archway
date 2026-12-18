@@ -20,9 +20,19 @@ The shell command is still `dms` and the user unit is still `dms.service`.
 The current Arch package is **`dux-shell`**, which provides `dms-shell` and
 replaces the old `dms-shell`, `dms-shell-niri`, and `dms-shell-hyprland`
 packages. Some upstream installation pages still show those older names.
-For manual package installation use `sudo pacman -Syu dux-shell niri`; package
-installation alone does not configure the session. Do not rename the CLI or
-unit to `dux`.
+Package installation alone does not configure the session. Do not rename the
+CLI or unit to `dux`.
+
+[DMS 2.2](https://github.com/duxlabs-dev/dux-shell/releases/tag/v2.2.0) uses
+the Dux Qt runtime; the standalone Quickshell executable does not supply it.
+On 2026-12-18, Arch's `extra/dux-shell 2.2.0-1` still depended on `quickshell`,
+whereas [CachyOS's `dux-shell 2.2.0-3`](https://github.com/CachyOS/CachyOS-PKGBUILDS/commit/1f6602921704e2619938eda0c6d15b8a1b7b84f2)
+depended on `dux-qt-runtime`. Check the package actually selected by your
+enabled repositories (`pacman -Si dux-shell`) rather than assuming a particular
+build. For DMS 2.2, run `dms qs --version` as your user to check runtime loading.
+If it reports a missing `libdux-qt-runtime.so.0`, check the runtime provider
+before changing Niri or the greeter. A working `dux-qt-runtime-git` is not a
+reason to switch the rest of the desktop to Git builds.
 
 On an installed Arch-family system, use the interactive upstream installer
 as your regular user, before applying Archway:
@@ -101,8 +111,8 @@ Archway no longer hides niri's failed-config notification. Validate with
 DMS's GUI can also edit `dms/binds.kdl` and `dms/windowrules.kdl`. Reapplying
 Archway resets these to the repository copies; use `just pull-dots` and review
 the diff first if keeping GUI edits. Both deployment and import respect
-`XDG_CONFIG_HOME`. Input preferences remain in Archway's main config rather
-than automatically importing upstream's generated `dms/input.kdl`.
+`XDG_CONFIG_HOME`. Niri also reads `dms/input.kdl` if DMS has generated it;
+Archway does not copy that file into the repository.
 
 DMS manages its complete `settings.json`, plugin database, cache, generated
 colors and layout, session data, and machine-specific values. Archway merges

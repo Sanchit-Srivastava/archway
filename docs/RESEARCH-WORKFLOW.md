@@ -372,6 +372,12 @@ the clipboard and shows a notification.
 | `dots/bin/translate-clip` | Translation script |
 | `dots/bin/zk-init` | One-time notebook initializer (activates hook via `core.hooksPath`) |
 
+## Compiling TeX projects
+
+VimTeX uses LuaLaTeX through `latexmk`. Archway does not enable unrestricted
+shell escape by default. If a trusted project needs external commands during
+compilation, enable them for that build only, not for every document you open.
+
 ## Packages
 
 ### Official repos (`infra/pkgs/core.txt`)
@@ -381,7 +387,10 @@ the clipboard and shows a notification.
 - `translate-shell` -- CLI translation
 - `zk` -- note management
 
+### Optional native packages (`infra/pkgs/extras.txt`)
+
+- `vale` -- prose linter
+
 ### AUR (`infra/pkgs/extras.aur.txt`)
 
 - `ltex-ls-plus-bin` -- grammar/spell LSP
-- `vale-bin` -- prose linter
