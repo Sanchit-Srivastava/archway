@@ -15,7 +15,6 @@ return {
 				executable = "latexmk",
 				options = {
 					"-pdf",
-					"-shell-escape",
 					"-verbose",
 					"-file-line-error",
 					"-synctex=1",
