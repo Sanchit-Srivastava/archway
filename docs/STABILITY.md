@@ -95,8 +95,9 @@ Archway's changes fall into four different risk levels:
    explain Btrfs corruption, but can affect networking, container ingress,
    input, discovery, and boot diagnostics.
 3. DMS/niri, AUR packages, Oh My Zsh plugins, and DMS plugins change outside
-   this repository. Archinstall supplies the Niri+DMS desktop; Archway checks
-   it but does not repair or replace it.
+   this repository. On the recommended Arch route, archinstall supplies Plasma
+   and its login manager; the upstream Dux Installer adds Niri+DMS without
+   replacing the greeter. Archway checks this desktop but does not repair it.
 4. Ordinary application dotfiles are user-scoped. They can break one program
    but should not make the root filesystem read-only. Existing files are moved
    to unique `*.pre-archway.bak*` paths rather than overwritten.

@@ -381,7 +381,10 @@ the clipboard and shows a notification.
 - `translate-shell` -- CLI translation
 - `zk` -- note management
 
+### Optional native packages (`infra/pkgs/extras.txt`)
+
+- `vale` -- prose linter
+
 ### AUR (`infra/pkgs/extras.aur.txt`)
 
 - `ltex-ls-plus-bin` -- grammar/spell LSP
-- `vale-bin` -- prose linter

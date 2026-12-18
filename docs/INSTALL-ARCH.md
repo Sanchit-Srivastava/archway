@@ -2,7 +2,8 @@
 
 Boot the official Arch ISO in **UEFI mode**, run `archinstall`, and prefer its
 defaults except for the explicit choices below. Check `archinstall --version`:
-the profile guidance here was checked against **4.5** on **2026-10-27**.
+the [December 2026 ISO manifest](https://archive.archlinux.org/iso/2026.12.01/arch/pkglist.x86_64.txt)
+lists **4.5-1**. Its combined Niri+DMS profile was rechecked on **2026-12-18**.
 
 Choose:
 
